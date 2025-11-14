@@ -50,6 +50,7 @@ const totalArea = shapes.reduce((sum, shape) => sum + shape.getArea(), 0);
 Explain how this code demonstrates **polymorphism**. Why can we call `getArea()` on each shape without checking what type of shape it is?
 
 ## Response 1
+`Shape` is the parent class, `Circle` and `Square` are subclasses that inherit from it. Each subclass overrides the `getArea` method. When we call `getArea` on the `Shape` reference, the program uses the method of the subclass object. The code `shapes.reduce((sum, shape)) => sum + shape.getArea(), 0)`, we can call `getArea` on every shape wihout checking its type because they all share the same interface. This is called **polymorphism**, which allows different types of shapes to be used in the same way through their shared parent class.
 
 ---
 
@@ -94,13 +95,15 @@ const playlist = [
 ];
 
 playlist.forEach(item => {
+  console.log(item.play());
+  /*
   if (item instanceof Song) {
     console.log(item.playSong());
   } else if (item instanceof Podcast) {
     console.log(item.playPodcast());
   } else {
     console.log(item.play());
-  }
+  }*/
 });
 ```
 
@@ -111,3 +114,5 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+1. Use inheritance by having `Song` and `Podcast` extend the parent `Media` class and call `super()` inside their constructors to initialize shared properties.
+2. With polymorphism, the `playlist` array can store any type of media, avoiding type checking or casting. You can call methods on each item directly on the returned object without worrying about the specific subclass.
